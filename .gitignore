@@ -1,0 +1,48 @@
+# ======================
+# Python
+# ======================
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# ======================
+# Logs
+# ======================
+logs/
+*.log
+
+# ======================
+# Tests (excluir todo lo que contenga "test")
+# ======================
+tests/
+*test*
+*Test*
+*TEST*
+
+# ======================
+# Copy (excluir todo lo que contenga "copy")
+# ======================
+*copy*
+*Copy*
+*COPY*
+
+# ======================
+# Entornos virtuales
+# ======================
+venv/
+.env/
+.env.*
+
+# ======================
+# Archivos
+# ======================
+*.csv
+*.xlsx
+*.xls
+
+# ======================
+# Archivos del sistema
+# ======================
+.DS_Store
+Thumbs.db

@@ -1,0 +1,20 @@
+{
+  "MATRIZ_PRODUCTOS": {
+    "expected_headers": [
+      "CODIGO",
+      "NOMBRE",
+      "CATEGORIA",
+      "PRECIO",
+      "STOCK"
+    ],
+    "min_match_percent": 90
+  },
+  "CLIENTES": {
+    "expected_headers": [
+      "ID_CLIENTE",
+      "NOMBRE",
+      "EMAIL",
+      "TELEFONO"
+    ]
+  }
+}
