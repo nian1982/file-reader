@@ -5,6 +5,8 @@ import os
 # Cargar variables de .env
 load_dotenv()
 
+BASE_PATH = Path(__file__).resolve().parent.parent
+
 DB_TYPE = "postgres" # "oracle"
 
 # POSTGRES = {
@@ -21,10 +23,12 @@ ORACLE = {
     "dsn": os.getenv("ORACLE_DSN", "localhost/XEPDB1")
 }
 
-
 MATRIZ_FILES = [
     "data/productos.csv",
     "data/clientes.xlsx"
 ]
 
-BASE_PATH = Path(__file__).resolve().parent.parent
+FILE_PATH = {
+    "file_structure": BASE_PATH / "config/file_structures.json" 
+}
+

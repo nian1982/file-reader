@@ -1,20 +1,66 @@
 {
-  "MATRIZ_PRODUCTOS": {
+  "CEBES": {
     "expected_headers": [
+      "CIUDADES",
+      "BARRANQUILLA",
+      "BOGOTA",
+      "BUENAVENTURA",
+      "CALI",
+      "CARTAGENA",
+      "CUCUTA",
+      "IPIALES",
+      "MEDELLIN",
+      "SANTA MARTA",
+      "VALLEDUPAR",
+      "Unnamed: 11",
+      "CIUDAD"
+    ],
+    "min_match_percent": 90
+  },
+  "MATERIALES": {
+    "expected_headers": [
+      "MATERIALES",
       "CODIGO",
-      "NOMBRE",
-      "CATEGORIA",
-      "PRECIO",
-      "STOCK"
+      "SECTOR",
+      "INDICADOR IVA",
+      "CODIGO.1",
+      "TARIFA",
+      "TIPO",
+      "DESCRIPCIÓN",
+      "INDICADOR",
+      "DESCRIPCIÓN.1",
+      "CUENTA INGRESO",
+      "CUENTA RECONOCIMIENTO"
+    ],
+    "min_match_percent": 90
+  },
+  "CIIU": {
+    "expected_headers": [
+      "Sociedad",
+      "Material",
+      "Centro de beneficio",
+      "Cód. CIIU"
     ],
     "min_match_percent": 90
   },
   "CLIENTES": {
     "expected_headers": [
-      "ID_CLIENTE",
-      "NOMBRE",
-      "EMAIL",
-      "TELEFONO"
+      "CLIENTES",
+      "NIT",
+      "Nit sin DV",
+      "Deudor",
+      "Condiciones de pago",
+      "CLIENTES2",
+      "Unnamed: 6",
+      "Unnamed: 7"
+    ]
+  },
+  "ORDEN_INTERNA": {
+    "expected_headers": [
+      "Codigo cliente",
+      "Nombre de la Orden interna",
+      "Orden",
+      "DESCRIPCION"
     ]
   }
 }

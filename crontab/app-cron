@@ -1,0 +1,6 @@
+# Ejecuta cada minuto
+*/5 * * * * root cd /app && python -m app.main >> /var/log/cron.log 2>&1
+
+# Importante
+SHELL=/bin/sh
+PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin

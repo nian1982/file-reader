@@ -1,0 +1,28 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Virtualenv
+.venv/
+venv/
+
+# Git
+.git
+.gitignore
+
+# Logs
+logs/*
+*.log
+
+# Tests
+tests/
+specs/
+file_reader_tests/
+
+# Docs
+*.md
+
+# OS
+.DS_Store

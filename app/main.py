@@ -62,39 +62,39 @@ def test_repository():
         )
 
 
-        # INSERT dinámico
-        users_repo.insert_many([
-            {"name": "Juan", "email": "juan@mail.com"},
-            {"name": "Ana", "email": "ana@mail.com"}
-        ])
+        # # INSERT dinámico
+        # users_repo.insert_many([
+        #     {"name": "Juan", "email": "juan@mail.com"},
+        #     {"name": "Ana", "email": "ana@mail.com"}
+        # ])
 
 
-        # UPDATE dinámico con filtro
-        res_update_where = users_repo.update_where(
-            set_values={"active": False},
-            where={"name": "Juan"}
-        )
-        logger.info(f"actualizados con where: {res_update_where}")
+        # # UPDATE dinámico con filtro
+        # res_update_where = users_repo.update_where(
+        #     set_values={"active": False},
+        #     where={"name": "Juan"}
+        # )
+        # logger.info(f"actualizados con where: {res_update_where}")
 
 
-        # UPDATE masivo con VALUES
-        res_update = users_repo.bulk_update_from_values(
-        key_column="id",
-        update_columns=["email"],
-        data=[
-                {"id": 1, "email": "nuevo1@mail.com"},
-                {"id": 2, "email": "nuevo2@mail.com"}
-            ]
-        )
+        # # UPDATE masivo con VALUES
+        # res_update = users_repo.bulk_update_from_values(
+        # key_column="id",
+        # update_columns=["email"],
+        # data=[
+        #         {"id": 1, "email": "nuevo1@mail.com"},
+        #         {"id": 2, "email": "nuevo2@mail.com"}
+        #     ]
+        # )
 
-        logger.info(f"Registros actualizados: {res_update}")
+        # logger.info(f"Registros actualizados: {res_update}")
 
-        df = pd.DataFrame([
-            {"id": 5, "name": "Juan", "email": "juan@mail.com"}
-        ])
+        # df = pd.DataFrame([
+        #     {"id": 5, "name": "Juan", "email": "juan@mail.com"}
+        # ])
 
-        result = users_repo.insert_many(df)
-        logger.info(f"Insercion de un df:\n {result}")
+        # result = users_repo.insert_many(df)
+        # logger.info(f"Insercion de un df:\n {result}")
 
         result = users_repo.select()
         logger.info(f"select:\n {result}")
@@ -111,19 +111,20 @@ def test_repository():
 
 
 if __name__ == "__main__":
-    # test_repository()
-    logger.debug("Debug de desarrollo")
-    logger.info("Información general")
-    # main()
     test_repository()
 
-    from commands.matriz import execute
+    # logger.debug("Debug de desarrollo")
+    # logger.info("Información general")
+    # # main()
+    # test_repository()
 
-    # Ruta de un archivo de prueba
-    filepath = "data/productos.csv"
+    # from commands.matriz import execute
 
-    # Llamar a la función execute
-    df = execute(filepath)
+    # # Ruta de un archivo de prueba
+    # filepath = "data/productos.csv"
 
-    print("Datos procesados:")
-    print(df.head()) 
+    # # Llamar a la función execute
+    # df = execute(filepath)
+
+    # print("Datos procesados:")
+    # print(df.head()) 

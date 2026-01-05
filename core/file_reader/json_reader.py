@@ -7,6 +7,10 @@ from typing import Union, Optional
 import pandas as pd
 from .interfaces import IFileReader
 from .result_models import FileReaderResult
+import json
+from typing import Optional
+from core.metadata.json import JsonMetadata
+from core.utils.filesystem import obtener_metadata_base
 
 
 class JSONReader(IFileReader):
@@ -78,22 +82,51 @@ class JSONReader(IFileReader):
         Returns:
             True if file appears to be JSON Lines format
         """
+        fp = str(filepath)  # 🔹 forzar string
+
         # Check file extension
-        if filepath.endswith('.jsonl') or filepath.endswith('.ndjson'):
+        if fp.endswith('.jsonl') or fp.endswith('.ndjson'):
             return True
-        
+
         # Check first few lines
         try:
-            with open(filepath, 'r', encoding='utf-8') as f:
+            with open(fp, 'r', encoding='utf-8') as f:
                 first_line = f.readline().strip()
                 second_line = f.readline().strip()
-                
-                # If both lines are valid JSON objects, likely JSONL
+
                 if first_line and second_line:
                     json.loads(first_line)
                     json.loads(second_line)
                     return True
         except (json.JSONDecodeError, Exception):
             pass
-        
+
         return False
+    
+
+    def leer_metadata_json(filepath: str) -> JsonMetadata:
+        base = obtener_metadata_base(filepath)
+
+        with open(filepath, "r", encoding="utf-8") as f:
+            contenido = json.load(f)
+
+        # Determinar tipo y conteos
+        if isinstance(contenido, dict):
+            contenido_tipo = "dict"
+            cantidad_items = len(contenido.keys())
+            llaves = list(contenido.keys())
+        elif isinstance(contenido, list):
+            contenido_tipo = "list"
+            cantidad_items = len(contenido)
+            llaves = []
+        else:
+            contenido_tipo = type(contenido).__name__
+            cantidad_items = 1
+            llaves = []
+
+        return JsonMetadata(
+            **base,
+            contenido_tipo=contenido_tipo,
+            cantidad_items=cantidad_items,
+            llaves=llaves
+        )
